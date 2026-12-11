@@ -93,7 +93,15 @@ a { color: inherit; }
 .trust-badge-img { width: 72px; height: 72px; object-fit: contain; }
 .trust-badge-img.award { width: 94px; height: 72px; }
 .reviews-cta { display: grid; gap: 8px; min-width: 125px; font-size: 13px; }
-.reviews-cta a { padding: 8px 10px; color: white; background: #075c0c; text-align: center; text-decoration: none; font-size: 11px; font-weight: 700; }
+.reviews-cta button { padding: 8px 10px; border: 0; color: white; background: #075c0c; text-align: center; font-size: 11px; font-weight: 700; }
+.reviews-cta button:hover { background: #064b0a; }
+.reviews-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 14px; padding: 18px 22px; border: 1px solid #e1e7ec; border-radius: 8px; background: #fff; }
+.reviews-panel[hidden] { display: none; }
+.review-summary { display: grid; grid-template-columns: auto auto; align-items: center; gap: 5px 12px; }
+.review-summary h2 { grid-column: 1 / -1; margin: 0 0 3px; font-size: 16px; }
+.review-summary strong { font-size: 18px; }
+.review-summary > span:last-child, .reviews-panel > p { color: #647487; font-size: 11px; }
+.review-stars { color: #d18a1c; letter-spacing: 1px; }
 
 .details-section { padding: 22px 0 44px; background: #eaf0f5; }
 .detail-card { overflow: hidden; border-radius: 13px; background: #fff; box-shadow: 0 3px 14px #1e34490b; }
@@ -192,6 +200,7 @@ th { background: #f0f2f3; font-weight: 700; }
   .trust-badge-img { width: 60px; height: 60px; }
   .trust-badge-img.award { width: 78px; height: 60px; }
   .reviews-cta { min-width: 100px; }
+  .reviews-panel { align-items: flex-start; flex-direction: column; gap: 8px; padding: 16px; }
   .details-section { padding: 14px 0 25px; }
   .detail-hero { padding: 19px 17px; }
   .detail-hero h2 { font-size: 19px; }

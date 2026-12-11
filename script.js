@@ -57,6 +57,16 @@ deliveryOptions.forEach((option) => {
   });
 });
 
+const reviewsToggle = document.querySelector("#reviews-toggle");
+const reviewsPanel = document.querySelector("#reviews-panel");
+
+reviewsToggle.addEventListener("click", () => {
+  const expanded = reviewsToggle.getAttribute("aria-expanded") === "true";
+  reviewsToggle.setAttribute("aria-expanded", String(!expanded));
+  reviewsToggle.textContent = expanded ? "SHOW" : "HIDE";
+  reviewsPanel.hidden = expanded;
+});
+
 document.querySelectorAll(".section-toggle, .faq-question").forEach((button) => {
   button.addEventListener("click", () => {
     const expanded = button.getAttribute("aria-expanded") === "true";
