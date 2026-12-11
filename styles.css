@@ -71,7 +71,7 @@ a { color: inherit; }
 .cart-message { min-height: 16px; margin: 5px 0 0; color: #087510; font-size: 11px; }
 .delivery-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 0 10px; }
 .delivery-options > div { display: grid; justify-items: start; gap: 5px; }
-.delivery-icon { color: #176bc0; font-size: 20px; font-weight: 800; }
+.delivery-icon { width: 32px; height: 31px; object-fit: contain; }
 .delivery-options strong { min-height: 28px; font-size: 10px; line-height: 1.25; }
 .delivery-options a { color: #1976c9; font-size: 10px; font-weight: 700; }
 .buy-benefits { margin: 5px 0 0; padding: 9px 0 0 16px; border-top: 1px solid #edf0f2; color: #526275; font-size: 10px; line-height: 1.7; }
