@@ -40,6 +40,9 @@ document.querySelectorAll(".thumb").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelector(".thumb.active").classList.remove("active");
     button.classList.add("active");
+    const productImage = document.querySelector("#product-image");
+    productImage.src = button.dataset.image;
+    productImage.alt = button.dataset.alt;
   });
 });
 
