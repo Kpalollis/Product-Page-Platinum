@@ -11,12 +11,32 @@ sizeOptions.forEach((option) => {
   });
 });
 
-document.querySelectorAll(".type-option").forEach((option) => {
-  option.addEventListener("click", () => {
-    document.querySelectorAll(".type-option").forEach((item) => item.classList.remove("selected"));
-    option.classList.add("selected");
+const typeOptions = [...document.querySelectorAll(".type-option")];
+
+function selectPackType(type) {
+  const visibleOptions = sizeOptions.filter((option) => option.dataset.packType === type);
+  sizeOptions.forEach((option) => {
+    option.hidden = option.dataset.packType !== type;
   });
+  typeOptions.forEach((option) => {
+    const selected = option.dataset.type === type;
+    option.classList.toggle("selected", selected);
+    option.setAttribute("aria-pressed", String(selected));
+  });
+
+  if (!visibleOptions.includes(document.querySelector(".size-option.selected"))) {
+    sizeOptions.forEach((option) => option.classList.remove("selected"));
+    visibleOptions[0].classList.add("selected");
+    priceLabel.textContent = `${Number(visibleOptions[0].dataset.price).toFixed(2).replace(".", ",")} €`;
+    cartMessage.textContent = "";
+  }
+}
+
+typeOptions.forEach((option) => {
+  option.addEventListener("click", () => selectPackType(option.dataset.type));
 });
+
+selectPackType(document.querySelector(".type-option.selected").dataset.type);
 
 document.querySelector("#add-to-cart").addEventListener("click", () => {
   const selectedSize = document.querySelector(".size-option.selected");

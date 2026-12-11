@@ -66,37 +66,46 @@
               <div class="buy-row">
                 <strong>Μέγεθος</strong>
                 <div class="pack-type" role="group" aria-label="Τύπος συσκευασίας">
-                  <button class="type-option selected" type="button" data-type="single">▰ Regular pieces</button>
-                  <button class="type-option" type="button" data-type="bundle">▣ Mini pieces</button>
+                  <button class="type-option selected" type="button" data-type="single" aria-pressed="true">▰ Regular pieces</button>
+                  <button class="type-option" type="button" data-type="bundle" aria-pressed="false">▣ Mini pieces</button>
                 </div>
               </div>
               <p class="field-label">Επιλογή βάρους</p>
               <div class="size-grid" role="group" aria-label="Επιλογή βάρους">
-                <button class="size-option" type="button" data-price="24.90" data-size="1,5 kg">
+                <button class="size-option" type="button" data-pack-type="single" data-price="24.90" data-size="1,5 kg">
                   <strong>1,5 kg</strong><span>16,60 € / kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="39.50" data-size="5 kg">
+                <button class="size-option" type="button" data-pack-type="single" data-price="39.50" data-size="5 kg">
                   <strong>5 kg</strong><span>7,90 € / kg</span>
                 </button>
-                <button class="size-option selected" type="button" data-price="64.90" data-size="15 kg">
+                <button class="size-option selected" type="button" data-pack-type="single" data-price="64.90" data-size="15 kg">
                   <strong>15 kg</strong><span>4,33 € / kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="39.50" data-size="1,5 kg x 3">
+                <button class="size-option" type="button" data-pack-type="bundle" data-price="39.50" data-size="1,5 kg x 3">
                   <strong>1,5 kg</strong><span>3 x 1,5 kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="69.90" data-size="5 kg x 2">
+                <button class="size-option" type="button" data-pack-type="bundle" data-price="69.90" data-size="5 kg x 2">
                   <strong>5 kg</strong><span>2 x 5 kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="94.90" data-size="5 kg x 3">
+                <button class="size-option" type="button" data-pack-type="bundle" data-price="94.90" data-size="5 kg x 3">
                   <strong>15 kg</strong><span>3 x 5 kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="24.90" data-size="1,5 kg">
+                <button class="size-option" type="button" data-pack-type="single" data-price="24.90" data-size="1,5 kg">
                   <strong>1,5 kg</strong><span>16,60 € / kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="39.50" data-size="5 kg">
+                <button class="size-option" type="button" data-pack-type="single" data-price="39.50" data-size="5 kg">
                   <strong>5 kg</strong><span>7,90 € / kg</span>
                 </button>
-                <button class="size-option" type="button" data-price="64.90" data-size="15 kg">
+                <button class="size-option" type="button" data-pack-type="single" data-price="64.90" data-size="15 kg">
+                  <strong>15 kg</strong><span>4,33 € / kg</span>
+                </button>
+                <button class="size-option" type="button" data-pack-type="single" data-price="24.90" data-size="1,5 kg">
+                  <strong>1,5 kg</strong><span>16,60 € / kg</span>
+                </button>
+                <button class="size-option" type="button" data-pack-type="single" data-price="39.50" data-size="5 kg">
+                  <strong>5 kg</strong><span>7,90 € / kg</span>
+                </button>
+                <button class="size-option" type="button" data-pack-type="single" data-price="64.90" data-size="15 kg">
                   <strong>15 kg</strong><span>4,33 € / kg</span>
                 </button>
               </div>
@@ -107,7 +116,7 @@
                 <button class="delivery-option selected" type="button" data-delivery="Παράδοση στον χώρο σου" aria-pressed="true">
                   <img class="delivery-icon" src="assets/images/delivery.svg" alt="" />
                   <strong>Παράδοση<br />στον χώρο σου</strong>
-                  <span class="delivery-status">Δωρεάν</span>
+                  <span class="delivery-status">Διαθέσιμο</span>
                 </button>
                 <button class="delivery-option" type="button" data-delivery="Παραλαβή από κατάστημα" aria-pressed="false">
                   <img class="delivery-icon" src="assets/images/pickupInStore.svg" alt="" />
