@@ -70,10 +70,14 @@ a { color: inherit; }
 .add-to-cart:hover, .related-add:hover { background: #075d0d; }
 .cart-message { min-height: 16px; margin: 5px 0 0; color: #087510; font-size: 11px; }
 .delivery-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 0 10px; }
-.delivery-options > div { display: grid; justify-items: start; gap: 5px; }
+.delivery-option { display: grid; width: 100%; justify-items: start; align-content: start; gap: 5px; padding: 7px; border: 1px solid transparent; border-radius: 6px; color: inherit; background: #fff; text-align: left; }
+.delivery-option:hover { border-color: #c9d8e5; }
+.delivery-option.selected { border-color: #347ec3; background: #f5f9fe; box-shadow: inset 0 0 0 1px #347ec3; }
+.delivery-option:focus-visible { outline: 2px solid #1976c9; outline-offset: 2px; }
 .delivery-icon { width: 32px; height: 31px; object-fit: contain; }
-.delivery-options strong { min-height: 28px; font-size: 10px; line-height: 1.25; }
-.delivery-options a { color: #1976c9; font-size: 10px; font-weight: 700; }
+.delivery-option strong { min-height: 28px; font-size: 10px; line-height: 1.25; }
+.delivery-status { color: #1976c9; font-size: 10px; font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .buy-benefits { margin: 5px 0 0; padding: 9px 0 0 16px; border-top: 1px solid #edf0f2; color: #526275; font-size: 10px; line-height: 1.7; }
 .buy-benefits li::marker { color: #138438; }
 .buy-benefits li:first-child { color: #087510; }

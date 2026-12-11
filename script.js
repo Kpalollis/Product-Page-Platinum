@@ -23,6 +23,20 @@ document.querySelector("#add-to-cart").addEventListener("click", () => {
   cartMessage.textContent = `${selectedSize.dataset.size} προστέθηκε στο καλάθι.`;
 });
 
+const deliveryOptions = [...document.querySelectorAll(".delivery-option")];
+const deliverySelection = document.querySelector("#delivery-selection");
+
+deliveryOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    deliveryOptions.forEach((item) => {
+      const selected = item === option;
+      item.classList.toggle("selected", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    deliverySelection.textContent = `Επιλέχθηκε: ${option.dataset.delivery}`;
+  });
+});
+
 document.querySelectorAll(".section-toggle, .faq-question").forEach((button) => {
   button.addEventListener("click", () => {
     const expanded = button.getAttribute("aria-expanded") === "true";

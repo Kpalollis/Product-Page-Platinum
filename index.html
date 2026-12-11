@@ -103,11 +103,24 @@
               <div class="buy-price" id="price">64,90 €</div>
               <button class="add-to-cart" id="add-to-cart" type="button">Πρόσθεσε στο καλάθι</button>
               <p class="cart-message" id="cart-message" role="status" aria-live="polite"></p>
-              <div class="delivery-options">
-                <div><img class="delivery-icon" src="assets/images/delivery.svg" alt="" /><strong>Παράδοση<br />στον χώρο σου</strong><a href="#delivery">Δωρεάν</a></div>
-                <div><img class="delivery-icon" src="assets/images/pickupInStore.svg" alt="" /><strong>Παραλαβή από<br />κατάστημα</strong><a href="#delivery">Διαθέσιμο</a></div>
-                <div><img class="delivery-icon" src="assets/images/pickupFromLocker.svg" alt="" /><strong>BOX NOW<br />locker</strong><a href="#delivery">Διαθέσιμο</a></div>
+              <div class="delivery-options" role="group" aria-label="Επιλογή τρόπου παράδοσης">
+                <button class="delivery-option selected" type="button" data-delivery="Παράδοση στον χώρο σου" aria-pressed="true">
+                  <img class="delivery-icon" src="assets/images/delivery.svg" alt="" />
+                  <strong>Παράδοση<br />στον χώρο σου</strong>
+                  <span class="delivery-status">Δωρεάν</span>
+                </button>
+                <button class="delivery-option" type="button" data-delivery="Παραλαβή από κατάστημα" aria-pressed="false">
+                  <img class="delivery-icon" src="assets/images/pickupInStore.svg" alt="" />
+                  <strong>Παραλαβή από<br />κατάστημα</strong>
+                  <span class="delivery-status">Διαθέσιμο</span>
+                </button>
+                <button class="delivery-option" type="button" data-delivery="BOX NOW locker" aria-pressed="false">
+                  <img class="delivery-icon" src="assets/images/pickupFromLocker.svg" alt="" />
+                  <strong>BOX NOW<br />locker</strong>
+                  <span class="delivery-status">Διαθέσιμο</span>
+                </button>
               </div>
+              <p class="visually-hidden" id="delivery-selection" role="status" aria-live="polite">Επιλέχθηκε: Παράδοση στον χώρο σου</p>
               <ul class="buy-benefits">
                 <li><strong>Άμεση διαθεσιμότητα</strong></li>
                 <li>Αγοράζεις το τώρα, με 13.00 kg παραγγελία το μετρημένο</li>
