@@ -67,6 +67,125 @@ reviewsToggle.addEventListener("click", () => {
   reviewsPanel.hidden = expanded;
 });
 
+const reviewForm = document.querySelector("#review-form");
+const reviewItems = document.querySelector("#review-items");
+const reviewEmpty = document.querySelector("#review-empty");
+const reviewStatus = document.querySelector("#review-status");
+const reviewStorageKey = "platinum-adult-chicken-reviews";
+const sampleReviews = [
+  {
+    name: "Παράδειγμα 1",
+    rating: 5,
+    comment: "Στον σκύλο μου άρεσε η γεύση και η συσκευασία κλείνει εύκολα.",
+    createdAt: new Date().toISOString(),
+    isSample: true,
+  },
+  {
+    name: "Παράδειγμα 2",
+    rating: 4,
+    comment: "Μου αρέσει που αναγράφονται καθαρά τα συστατικά και η ημερήσια μερίδα.",
+    createdAt: new Date().toISOString(),
+    isSample: true,
+  },
+  {
+    name: "Παράδειγμα 3",
+    rating: 5,
+    comment: "Οι κροκέτες έχουν πρακτικό μέγεθος και ο σκύλος μου τις τρώει ευχάριστα.",
+    createdAt: new Date().toISOString(),
+    isSample: true,
+  },
+];
+let submittedReviews = [];
+
+function isValidReview(review) {
+  return review !== null
+    && typeof review === "object"
+    && typeof review.name === "string"
+    && Number.isInteger(review.rating)
+    && review.rating >= 1
+    && review.rating <= 5
+    && typeof review.comment === "string"
+    && typeof review.createdAt === "string"
+    && Number.isFinite(Date.parse(review.createdAt));
+}
+
+function renderReviews() {
+  reviewItems.replaceChildren();
+  const reviewsToRender = [...sampleReviews, ...submittedReviews];
+  reviewEmpty.hidden = reviewsToRender.length > 0;
+
+  reviewsToRender.forEach((review) => {
+    const card = document.createElement("article");
+    card.className = "review-item";
+
+    const header = document.createElement("div");
+    header.className = "review-item-header";
+    const name = document.createElement("strong");
+    name.textContent = review.name;
+    if (review.isSample) {
+      const sampleBadge = document.createElement("span");
+      sampleBadge.className = "review-demo-badge";
+      sampleBadge.textContent = "ΔΕΙΓΜΑ";
+      name.append(" ", sampleBadge);
+    }
+    const stars = document.createElement("span");
+    stars.className = "review-item-stars";
+    stars.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
+    stars.setAttribute("aria-label", `${review.rating} από 5 αστέρια`);
+    header.append(name, stars);
+
+    const date = document.createElement("p");
+    date.className = "review-item-date";
+    date.textContent = new Intl.DateTimeFormat("el-GR", { dateStyle: "medium" }).format(new Date(review.createdAt));
+    const comment = document.createElement("p");
+    comment.className = "review-item-comment";
+    comment.textContent = review.comment;
+    card.append(header, date, comment);
+    reviewItems.append(card);
+  });
+}
+
+try {
+  const savedReviews = window.localStorage.getItem(reviewStorageKey);
+  if (savedReviews) {
+    const parsedReviews = JSON.parse(savedReviews);
+    if (!Array.isArray(parsedReviews) || !parsedReviews.every(isValidReview)) {
+      throw new TypeError("Saved review data is invalid.");
+    }
+    submittedReviews = parsedReviews;
+  }
+} catch (error) {
+  console.error("Could not load saved product reviews.", error);
+  reviewStatus.textContent = "Δεν ήταν δυνατή η φόρτωση των αποθηκευμένων κριτικών. Μπορείς να υποβάλεις νέα.";
+}
+renderReviews();
+
+reviewForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const formData = new FormData(reviewForm);
+  const name = String(formData.get("name") ?? "").trim();
+  const comment = String(formData.get("comment") ?? "").trim();
+  const rating = Number(formData.get("rating"));
+
+  if (!name || !comment || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+    reviewStatus.textContent = "Συμπλήρωσε όνομα, βαθμολογία και κριτική πριν την υποβολή.";
+    return;
+  }
+
+  const review = { name, rating, comment, createdAt: new Date().toISOString() };
+  submittedReviews.unshift(review);
+  renderReviews();
+  reviewForm.reset();
+
+  try {
+    window.localStorage.setItem(reviewStorageKey, JSON.stringify(submittedReviews));
+    reviewStatus.textContent = "Η κριτική αποθηκεύτηκε σε αυτό το πρόγραμμα περιήγησης· δεν δημοσιεύεται online.";
+  } catch (error) {
+    console.error("Could not save product review.", error);
+    reviewStatus.textContent = "Η κριτική εμφανίζεται εδώ, αλλά δεν αποθηκεύτηκε στη συσκευή.";
+  }
+});
+
 document.querySelectorAll(".section-toggle, .faq-question").forEach((button) => {
   button.addEventListener("click", () => {
     const expanded = button.getAttribute("aria-expanded") === "true";

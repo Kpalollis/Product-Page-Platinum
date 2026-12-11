@@ -177,7 +177,33 @@
               <strong>4,8 / 5</strong>
               <span>Βασισμένο σε 142 αξιολογήσεις</span>
             </div>
-            <p>Οι αναλυτικές αξιολογήσεις πελατών δεν έχουν προστεθεί ακόμη σε αυτή την προεπισκόπηση.</p>
+            <div class="review-content">
+              <section class="review-list" aria-labelledby="review-list-title">
+                <h3 id="review-list-title">Κριτικές που υποβλήθηκαν</h3>
+                <div id="review-items" aria-live="polite"></div>
+                <p id="review-empty">Δεν έχουν υποβληθεί κριτικές από αυτό το πρόγραμμα περιήγησης ακόμη.</p>
+              </section>
+              <form class="review-form" id="review-form">
+                <h3>Γράψε μια αξιολόγηση</h3>
+                <label for="review-name">Όνομα</label>
+                <input id="review-name" name="name" type="text" maxlength="60" autocomplete="name" required />
+                <label for="review-rating">Βαθμολογία</label>
+                <select id="review-rating" name="rating" required>
+                  <option value="" selected disabled>Επίλεξε αστέρια</option>
+                  <option value="5">5 αστέρια</option>
+                  <option value="4">4 αστέρια</option>
+                  <option value="3">3 αστέρια</option>
+                  <option value="2">2 αστέρια</option>
+                  <option value="1">1 αστέρι</option>
+                </select>
+                <label for="review-comment">Η κριτική σου</label>
+                <textarea id="review-comment" name="comment" rows="4" maxlength="1000" required></textarea>
+                <button type="submit">Υποβολή αξιολόγησης</button>
+                <p class="review-status" id="review-status" role="status" aria-live="polite">
+                  Οι κριτικές αποθηκεύονται μόνο σε αυτό το πρόγραμμα περιήγησης και δεν δημοσιεύονται online.
+                </p>
+              </form>
+            </div>
           </section>
         </div>
       </section>
